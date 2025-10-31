@@ -24,12 +24,31 @@ export const itemsApi = createApi({
     getItems: builder.query<Item[], void>({
       query: () => '',
       providesTags: ['Item'],
+      transformResponse: (response: unknown) => {
+        // Handle wrapped response {data: Item[]} or direct Item[]
+        if (response && typeof response === 'object' && response !== null && 'data' in response && Array.isArray((response as { data: unknown }).data)) {
+          return (response as { data: Item[] }).data;
+        }
+        if (Array.isArray(response)) {
+          return response as Item[];
+        }
+        // If somehow it's not an array, return empty array
+        console.warn('Items response is not an array:', response);
+        return [];
+      },
     }),
 
     // Get single item by ID
     getItem: builder.query<Item, string>({
       query: (id) => `/${id}`,
       providesTags: (_result, _error, id) => [{ type: 'Item', id }],
+      transformResponse: (response: unknown) => {
+        // Handle wrapped response {data: Item} or direct Item
+        if (response && typeof response === 'object' && response !== null && 'data' in response) {
+          return (response as { data: Item }).data;
+        }
+        return response as Item;
+      },
     }),
 
     // Create new item

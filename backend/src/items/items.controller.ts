@@ -188,8 +188,8 @@ export class ItemsController {
       capacity: item.capacity,
       startTime: item.startTime,
       endTime: item.endTime,
-      createdAt: item.createdAt,
-      updatedAt: item.updatedAt,
+      createdAt: item.createdAt || new Date(),
+      updatedAt: item.updatedAt || new Date(),
     };
   }
 }

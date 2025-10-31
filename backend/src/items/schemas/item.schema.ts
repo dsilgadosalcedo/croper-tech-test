@@ -47,6 +47,10 @@ export class Item {
 
   @Prop()
   endTime?: string;
+
+  // Timestamps (added by Mongoose when timestamps: true)
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export const ItemSchema = SchemaFactory.createForClass(Item);

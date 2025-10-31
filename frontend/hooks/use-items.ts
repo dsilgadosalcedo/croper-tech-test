@@ -22,7 +22,7 @@ export const useItems = () => {
   const { selectedItem, filters, sortConfig, searchQuery, pagination } =
     useAppSelector((state) => state.items);
 
-  const { isAuthenticated } = useAppSelector((state) => state.auth);
+  const { isAuthenticated, token } = useAppSelector((state) => state.auth);
 
   const {
     data: items = [],
@@ -30,7 +30,8 @@ export const useItems = () => {
     error,
     refetch,
   } = useGetItemsQuery(undefined, {
-    skip: !isAuthenticated,
+    // Skip query if not authenticated OR if token is not yet available
+    skip: !isAuthenticated || !token,
   });
 
   const [createItem, { isLoading: isCreating }] = useCreateItemMutation();

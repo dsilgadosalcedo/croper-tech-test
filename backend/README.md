@@ -284,10 +284,21 @@ docker-compose down
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `PORT` | Server port | `3000` |
-| `MONGODB_URL` | MongoDB connection string | Required |
-| `JWT_SECRET` | Secret key for JWT tokens | Required |
+| `MONGODB_URL` | MongoDB connection string (full URI) | Optional* |
+| `MONGO_DB` | MongoDB database name | Optional* |
+| `MONGO_HOST` | MongoDB host | `localhost` |
+| `MONGO_PORT` | MongoDB port | `27017` |
+| `MONGO_INITDB_ROOT_USERNAME` | MongoDB root username | Optional* |
+| `MONGO_INITDB_ROOT_PASSWORD` | MongoDB root password | Optional* |
+| `JWT_SECRET` | Secret key for JWT tokens | `default-secret-key-change-in-production` |
 | `JWT_EXPIRES_IN` | JWT expiration time | `1d` |
-| `CORS_ORIGINS` | Comma-separated allowed origins | Required |
+| `CORS_ORIGINS` | Comma-separated allowed origins | Optional |
+
+\* **MongoDB Configuration**: You must provide either:
+- `MONGODB_URL` (recommended): A complete MongoDB connection string, OR
+- `MONGO_DB` along with authentication variables (`MONGO_INITDB_ROOT_USERNAME`, `MONGO_INITDB_ROOT_PASSWORD`) if needed
+
+**Security Note**: The default `JWT_SECRET` should be changed in production environments.
 
 ## Scripts
 

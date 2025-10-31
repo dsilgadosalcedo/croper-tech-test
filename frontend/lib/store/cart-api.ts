@@ -27,6 +27,13 @@ export const cartApi = createApi({
         method: 'POST',
         body: data,
       }),
+      transformResponse: (response: unknown) => {
+        // Handle wrapped response {data: CheckStockResponse} or direct CheckStockResponse
+        if (response && typeof response === 'object' && response !== null && 'data' in response) {
+          return (response as { data: CheckStockResponse }).data;
+        }
+        return response as CheckStockResponse;
+      },
     }),
 
     // Validate cart
@@ -39,6 +46,13 @@ export const cartApi = createApi({
         method: 'POST',
         body: data,
       }),
+      transformResponse: (response: unknown) => {
+        // Handle wrapped response {data: CartValidationResponse} or direct CartValidationResponse
+        if (response && typeof response === 'object' && response !== null && 'data' in response) {
+          return (response as { data: CartValidationResponse }).data;
+        }
+        return response as CartValidationResponse;
+      },
     }),
   }),
 });

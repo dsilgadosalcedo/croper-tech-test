@@ -298,11 +298,18 @@ docker run -p 3001:3001 shopping-cart-frontend
 ## Environment Variables
 
 ### Backend
-- `PORT`: Server port (default: 3000)
-- `MONGODB_URL`: MongoDB connection string
-- `JWT_SECRET`: Secret key for JWT tokens
+- `PORT`: Server port (default: 3000, optional)
+- `MONGODB_URL`: MongoDB connection string (optional* - recommended)
+- `MONGO_DB`: MongoDB database name (optional* - alternative to MONGODB_URL)
+- `MONGO_HOST`: MongoDB host (default: localhost)
+- `MONGO_PORT`: MongoDB port (default: 27017)
+- `MONGO_INITDB_ROOT_USERNAME`: MongoDB root username (optional*)
+- `MONGO_INITDB_ROOT_PASSWORD`: MongoDB root password (optional*)
+- `JWT_SECRET`: Secret key for JWT tokens (default: `default-secret-key-change-in-production`, should be changed in production)
 - `JWT_EXPIRES_IN`: JWT expiration time (default: 1d)
-- `CORS_ORIGINS`: Comma-separated list of allowed origins
+- `CORS_ORIGINS`: Comma-separated list of allowed origins (optional)
+
+\* **MongoDB Configuration**: Provide either `MONGODB_URL` (full connection string) OR `MONGO_DB` with authentication variables as needed.
 
 ### Frontend
 - `NEXT_PUBLIC_API_URL`: Backend API URL
