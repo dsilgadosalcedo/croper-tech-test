@@ -7,7 +7,8 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ItemForm from '@/components/items/item-form';
 import { useItems } from '@/hooks/use-items';
-import { CreateItemDto, ItemFormData } from '@/lib/types';
+import { CreateItemDto } from '@/lib/types';
+import { ItemFormData } from '@/components/items/schemas/item-schema';
 
 export default function CreateItemPage() {
   const router = useRouter();
@@ -18,7 +19,7 @@ export default function CreateItemPage() {
       const createDto: CreateItemDto = {
         type: data.type,
         name: data.name,
-        description: data.description,
+        description: data.description || undefined,
         price: data.price,
         thumbnail: data.thumbnail || undefined,
         stock: data.stock,

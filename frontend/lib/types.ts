@@ -220,6 +220,22 @@ export interface ItemFormProps {
   loading?: boolean;
 }
 
+// ItemFormData type from schema (description is optional)
+export type ItemFormDataFromSchema = {
+  type: ItemType;
+  name: string;
+  description?: string;
+  price: number;
+  thumbnail?: string;
+  stock: number;
+  category?: string;
+  eventDate?: string;
+  location?: string;
+  capacity?: number;
+  startTime?: string;
+  endTime?: string;
+};
+
 export interface DeleteDialogProps {
   isOpen: boolean;
   onClose: () => void;

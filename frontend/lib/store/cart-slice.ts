@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { CartItem, CartState, Item } from '../types';
+import { CartState, Item } from '../types';
 import { cartUtils } from '../utils/cart-utils';
 
 const initialState: CartState = {

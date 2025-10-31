@@ -1,7 +1,4 @@
 import {
-  Product,
-  CreateProductDto,
-  UpdateProductDto,
   AuthToken,
   ApiError,
   RequestConfig,
@@ -119,34 +116,6 @@ class ApiClient {
     });
   }
 
-  // Products API
-  async getProducts(): Promise<Product[]> {
-    return this.request<Product[]>("/products");
-  }
-
-  async getProduct(id: string): Promise<Product> {
-    return this.request<Product>(`/products/${id}`);
-  }
-
-  async createProduct(product: CreateProductDto): Promise<Product> {
-    return this.request<Product>("/products", {
-      method: "POST",
-      body: product,
-    });
-  }
-
-  async updateProduct(id: string, product: UpdateProductDto): Promise<Product> {
-    return this.request<Product>(`/products/${id}`, {
-      method: "PUT",
-      body: product,
-    });
-  }
-
-  async deleteProduct(id: string): Promise<void> {
-    return this.request<void>(`/products/${id}`, {
-      method: "DELETE",
-    });
-  }
 }
 
 // Create API client instance

@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button';
 import ItemForm from '@/components/items/item-form';
 import { useItems } from '@/hooks/use-items';
 import { useGetItemQuery } from '@/lib/store/items-api';
-import { UpdateItemDto, ItemFormData } from '@/lib/types';
+import { UpdateItemDto } from '@/lib/types';
+import { ItemFormData } from '@/components/items/schemas/item-schema';
 import LoadingSpinner from '@/components/common/loading';
 import ErrorMessage from '@/components/common/error-message';
 
@@ -33,7 +34,7 @@ export default function EditItemPage() {
       const updateDto: UpdateItemDto = {
         type: data.type,
         name: data.name,
-        description: data.description,
+        description: data.description || undefined,
         price: data.price,
         thumbnail: data.thumbnail || undefined,
         stock: data.stock,

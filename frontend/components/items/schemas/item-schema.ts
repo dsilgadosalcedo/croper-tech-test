@@ -2,9 +2,7 @@ import { z } from 'zod';
 
 export const itemSchema = z
   .object({
-    type: z.enum(['product', 'event'], {
-      required_error: 'Type is required',
-    }),
+    type: z.enum(['product', 'event']),
     name: z
       .string()
       .min(1, 'Name is required')

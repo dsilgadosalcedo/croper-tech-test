@@ -17,7 +17,7 @@ export const useItemForm = ({ item, onSubmit }: UseItemFormProps) => {
     defaultValues: {
       type: item?.type || 'product',
       name: item?.name || '',
-      description: item?.description || '',
+      description: item?.description ?? '',
       price: item?.price || 0,
       thumbnail: item?.thumbnail || '',
       stock: item?.stock || 0,

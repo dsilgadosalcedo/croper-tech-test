@@ -3,11 +3,12 @@
 import React from 'react';
 import { useAppSelector } from '@/lib/store';
 import { cartUtils } from '@/lib/utils/cart-utils';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import CartItemRow from './cart-item-row';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useGetItemsQuery } from '@/lib/store/items-api';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Item } from '@/lib/types';
 
 export default function CartSummary() {
   const cartItems = useAppSelector((state) => state.cart.items);
@@ -22,7 +23,9 @@ export default function CartSummary() {
       const item = itemsMap.get(cartItem.itemId) || cartItem.item;
       return item ? { ...cartItem, item } : null;
     })
-    .filter((item): item is typeof item & { item: NonNullable<typeof item['item']> } => item !== null);
+    .filter((cartItem): cartItem is { itemId: string; quantity: number; item: Item } => 
+      cartItem !== null && cartItem.item !== undefined
+    );
 
   const { totalQuantity, totalPrice } = cartUtils.calculateTotals(
     enhancedCartItems,
