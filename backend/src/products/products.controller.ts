@@ -23,7 +23,7 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { ProductResponseDto } from './dto/product-response.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { ProductsService } from './products.service';
-import { ProductDocument } from './schemas/product.schema';
+import { Product } from '@prisma/client';
 
 @ApiTags('Products')
 @ApiBearerAuth('JWT-auth')
@@ -175,13 +175,13 @@ export class ProductsController {
     await this.productsService.remove(id);
   }
 
-  private mapToResponseDto(product: ProductDocument): ProductResponseDto {
+  private mapToResponseDto(product: Product): ProductResponseDto {
     return {
-      id: String(product._id),
+      id: String(product.id),
       nombre: product.nombre,
-      descripcion: product.descripcion,
-      precio: product.precio,
-      categoria: product.categoria,
+      descripcion: product.descripcion || undefined,
+      precio: Number(product.precio),
+      categoria: product.categoria || undefined,
     };
   }
 }

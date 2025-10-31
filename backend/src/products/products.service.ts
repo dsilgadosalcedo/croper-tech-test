@@ -1,49 +1,99 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { PrismaService } from '../prisma/prisma.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
-import { Product, ProductDocument } from './schemas/product.schema';
+import { Product } from '@prisma/client';
 
 @Injectable()
 export class ProductsService {
-  constructor(
-    @InjectModel(Product.name) private productModel: Model<ProductDocument>,
-  ) {}
+  constructor(private prisma: PrismaService) {}
 
-  async create(createProductDto: CreateProductDto): Promise<ProductDocument> {
-    const createdProduct = new this.productModel(createProductDto);
-    return createdProduct.save();
+  async create(createProductDto: CreateProductDto): Promise<Product> {
+    return this.prisma.product.create({
+      data: {
+        nombre: createProductDto.nombre,
+        descripcion: createProductDto.descripcion,
+        precio: createProductDto.precio,
+        categoria: createProductDto.categoria,
+      },
+    });
   }
 
-  async findAll(): Promise<ProductDocument[]> {
-    return this.productModel.find().exec();
+  async findAll(): Promise<Product[]> {
+    return this.prisma.product.findMany({
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
   }
 
-  async findOne(id: string): Promise<ProductDocument> {
-    const product = await this.productModel.findById(id).exec();
+  async findOne(id: string): Promise<Product> {
+    const productId = parseInt(id, 10);
+    if (isNaN(productId)) {
+      throw new NotFoundException(`Producto con ID ${id} no encontrado`);
+    }
+
+    const product = await this.prisma.product.findUnique({
+      where: { id: productId },
+    });
+
     if (!product) {
       throw new NotFoundException(`Producto con ID ${id} no encontrado`);
     }
+
     return product;
   }
 
   async update(
     id: string,
     updateProductDto: UpdateProductDto,
-  ): Promise<ProductDocument> {
-    const updatedProduct = await this.productModel
-      .findByIdAndUpdate(id, updateProductDto, { new: true })
-      .exec();
-    if (!updatedProduct) {
+  ): Promise<Product> {
+    const productId = parseInt(id, 10);
+    if (isNaN(productId)) {
       throw new NotFoundException(`Producto con ID ${id} no encontrado`);
     }
-    return updatedProduct;
+
+    const updateData: Partial<{
+      nombre: string;
+      descripcion: string | null;
+      precio: number;
+      categoria: string | null;
+    }> = {};
+
+    if (updateProductDto.nombre !== undefined) {
+      updateData.nombre = updateProductDto.nombre;
+    }
+    if (updateProductDto.descripcion !== undefined) {
+      updateData.descripcion = updateProductDto.descripcion || null;
+    }
+    if (updateProductDto.precio !== undefined) {
+      updateData.precio = updateProductDto.precio;
+    }
+    if (updateProductDto.categoria !== undefined) {
+      updateData.categoria = updateProductDto.categoria || null;
+    }
+
+    try {
+      return await this.prisma.product.update({
+        where: { id: productId },
+        data: updateData,
+      });
+    } catch (error) {
+      throw new NotFoundException(`Producto con ID ${id} no encontrado`);
+    }
   }
 
   async remove(id: string): Promise<void> {
-    const result = await this.productModel.findByIdAndDelete(id).exec();
-    if (!result) {
+    const productId = parseInt(id, 10);
+    if (isNaN(productId)) {
+      throw new NotFoundException(`Producto con ID ${id} no encontrado`);
+    }
+
+    try {
+      await this.prisma.product.delete({
+        where: { id: productId },
+      });
+    } catch (error) {
       throw new NotFoundException(`Producto con ID ${id} no encontrado`);
     }
   }

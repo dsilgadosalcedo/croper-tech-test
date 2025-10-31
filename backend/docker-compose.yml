@@ -1,10 +1,17 @@
 services:
-  mongo:
-    image: mongo:7.0
+  mysql:
+    image: mysql:8.0
     environment:
-      MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: croper
+      MYSQL_USER: croper
+      MYSQL_PASSWORD: croper
     ports:
-      - '27017:27017'
+      - '3306:3306'
     volumes:
-      - ./mongo_data:/data/db
+      - ./mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+      interval: 10s
+      timeout: 5s
+      retries: 5
